@@ -3,22 +3,54 @@ html, body {
     min-height: 100vh;
 }
 
-body{
+body {
     margin:auto;
-    padding: 40px;
+    padding: 10%;
     font: 16px "Fredoka",sans-serif;
 
     background:
     linear-gradient(
-        #d2fff2 0%,
-        #c8eaff 50%,
-        #45ffff 100%
+        #f2fffb 0%,
+        #82e0e3 60%,
+        #32cbe9 100%
     );
 
     color: #234;
 }
 
-.window{
+.textfillwide {
+    margin: 0 -25%;
+    margin-top: -5%;
+    margin-bottom: 10%;
+    padding: 10% 10px;
+    padding-bottom: 5%;
+
+    border: 2px solid transparent;
+    
+    box-shadow:
+        inset 0 2px 0 #ffffff,
+        0 0 1px #000000;
+
+    background:
+        linear-gradient(
+            #f6ffff 0%,
+            #eaffff 50%,
+            #f1ffff 99%,
+            #00b7c8 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #e3ffff 60%,
+            #ffffff 99%,
+            #003f4b 100%
+        ) border-box;
+
+    border-radius: 10px;
+}
+
+.window {
     margin: auto;
     
     border: 2px solid transparent;
@@ -39,7 +71,7 @@ body{
         linear-gradient(
             to bottom,
             #ffffff 15%,
-            #ccffff 60%,
+            #e3ffff 60%,
             #ffffff 99%,
             #003f4b 100%
         ) border-box;
@@ -47,16 +79,17 @@ body{
     border-radius: 10px;
 
     padding: 15%;
+    padding-top: 0%;
 }
 
-.textfill{
+.textfill {
     margin:15px;
 
     background:
-    linear-gradient(
-        #fbffff,
-        #e9ffff
-    );
+        linear-gradient(
+            #fbffff,
+            #e9ffff
+        );
 
     border-radius: 10px;
 }
@@ -65,11 +98,19 @@ h1, h2 {
     font-weight: 900;
     background: radial-gradient(
         #6dd9e2,
-        #00d2a1
+        #10cac4
     );
 
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    margin-top: 0%;
+}
+
+p {
+    padding: 1%;
+    background-color: #547e89;
+    color: #e3ffff;
+    border-radius: 5px;
 }
 
 ul {
@@ -77,7 +118,7 @@ ul {
     margin: 0;
 }
 
-li{
+li {
     margin: 5px 0;
     display: inline-block;
     box-shadow: #eafbff 0 1px;
@@ -111,7 +152,7 @@ a {
         linear-gradient(
             to bottom,
             #ffffff 0%,
-            #ccffff 50%,
+            #e3ffff 50%,
             #ffffff 91%,
             #003f4b 100%
         ) padding-box,
@@ -119,7 +160,7 @@ a {
         linear-gradient(
             to bottom,
             #ffffff 15%,
-            #ccffff 60%,
+            #e3ffff 60%,
             #ffffff 70%,
             #003f4b 95%,
             #002b33 100%

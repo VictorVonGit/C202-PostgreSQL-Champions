@@ -27,7 +27,3 @@ Joseph - Documentation/Report
 Cameron - Database Development
 
 Christian - Document/Report
-
-Andrew - Query Design
-
-Daniel - Documentation/Report

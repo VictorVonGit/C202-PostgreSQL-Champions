@@ -1,60 +1,135 @@
+html, body {
+    margin: 0;
+    min-height: 100vh;
+}
+
 body{
-    margin:0;
-    padding:40px;
-    font:16px "Trebuchet MS",sans-serif;
+    margin:auto;
+    padding: 40px;
+    font: 16px "Fredoka",sans-serif;
 
     background:
     linear-gradient(
-        #dff8ff 0%,
-        #acdfff 50%,
-        #75c6ef 100%
+        #d2fff2 0%,
+        #c8eaff 50%,
+        #45ffff 100%
     );
 
-    color:#234;
+    color: #234;
 }
 
 .window{
-    max-width:800px;
-    margin:auto;
-
-    background:white;
-
-    border:1px solid #8ac6e6;
-    border-radius:18px;
-
-    padding:25px;
-
+    margin: auto;
+    
+    border: 2px solid transparent;
+    
     box-shadow:
-        0 0 25px rgba(0,120,255,.25);
+        inset 0 2px 0 #ffffff,
+        0 0 1px #000000;
+
+    background:
+        linear-gradient(
+            #efffff 0%,
+            #e4ffff 35%,
+            #e4ffff 65%,
+            #abffff 99%,
+            #00b7c8 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #ccffff 60%,
+            #ffffff 99%,
+            #003f4b 100%
+        ) border-box;
+
+    border-radius: 10px;
+
+    padding: 15%;
 }
 
-h1{
-    color:#0088cc;
-}
-
-h2{
-    color:#00aa99;
-}
-
-li{
-    margin:6px 0;
-}
-
-.aero-btn{
-    padding:10px 20px;
-
-    border:1px solid #6caed1;
-    border-radius:20px;
+.textfill{
+    margin:15px;
 
     background:
     linear-gradient(
-        #ffffff,
-        #b8ebff
+        #fbffff,
+        #e9ffff
     );
 
-    cursor:pointer;
+    border-radius: 10px;
+}
+
+h1, h2 {
+    font-weight: 900;
+    background: radial-gradient(
+        #6dd9e2,
+        #00d2a1
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+ul {
+    padding: 5px;
+    margin: 0;
+}
+
+li{
+    margin: 5px 0;
+    display: inline-block;
+    box-shadow: #eafbff 0 1px;
+    background-color: #ffffff;
+
+    border-radius: 10px;
+
+    padding: 1px 7px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.button-container {
+    text-align: center;
+}
+
+.git-btn {
+    display: inline-block;
+    padding: 12px 50px;
+
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: 16px "Fredoka",sans-serif;
+    font-weight: 500;
+    
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #ccffff 50%,
+            #ffffff 91%,
+            #003f4b 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #ccffff 60%,
+            #ffffff 70%,
+            #003f4b 95%,
+            #002b33 100%
+        ) border-box;
+
+    color: #23bdd1;
+
+    cursor: pointer;
 
     box-shadow:
-        inset 0 1px 0 white,
-        0 2px 4px rgba(0,0,0,.2);
+        inset 0 2px 0 #ffffff,
+        0 0 1px #000000;
 }

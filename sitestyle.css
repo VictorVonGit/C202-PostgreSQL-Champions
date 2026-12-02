@@ -4,8 +4,8 @@ html, body {
 }
 
 body {
-    margin:auto;
-    padding: 10%;
+    margin: 10%;
+    padding: 0 10%;
     font: 16px "Fredoka",sans-serif;
 
     background:

@@ -4,8 +4,8 @@ html, body {
 }
 
 body {
-    margin: 10%;
-    padding: 0 10%;
+    margin: 25px;
+    padding: 0 5%;
     font: 16px "Fredoka",sans-serif;
 
     background:
@@ -18,11 +18,43 @@ body {
     color: #234;
 }
 
-.textfillwide {
-    margin: 0 -25%;
+.textfillwideL {
     margin-top: -5%;
     margin-bottom: 10%;
-    padding: 10% 10px;
+    margin-left: -27%;
+    padding: 10px 10px;
+    padding-bottom: 5%;
+
+    border: 2px solid transparent;
+    
+    box-shadow:
+        inset 0 2px 0 #ffffff,
+        0 0 1px #000000;
+
+    background:
+        linear-gradient(
+            #f6ffff 0%,
+            #eaffff 50%,
+            #f1ffff 99%,
+            #00b7c8 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #e3ffff 60%,
+            #ffffff 99%,
+            #003f4b 100%
+        ) border-box;
+
+    border-radius: 10px;
+}
+
+.textfillwideR {
+    margin-top: -5%;
+    margin-bottom: 10%;
+    margin-right: -27%;
+    padding: 10px 10px;
     padding-bottom: 5%;
 
     border: 2px solid transparent;
@@ -84,7 +116,6 @@ body {
 
 .textfill {
     margin:15px;
-
     background:
         linear-gradient(
             #fbffff,
@@ -106,6 +137,10 @@ h1, h2 {
     margin-top: 0%;
 }
 
+h2 {
+    text-align: right;
+}
+
 p {
     padding: 1%;
     background-color: #547e89;
@@ -115,6 +150,7 @@ p {
 
 ul {
     padding: 5px;
+
     margin: 0;
 }
 

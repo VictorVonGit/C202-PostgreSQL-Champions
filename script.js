@@ -41,6 +41,11 @@ document
 
 const cards = document.querySelectorAll('.query-card');
 const output = document.getElementById('query-output');
+const queryFiles = {
+    "library-users": "../database/supabase/tables/library_user.csv",
+    "members": "../database/supabase/tables/member.csv",
+    "authors": "../database/supabase/tables/author.csv"
+};
 
 cards.forEach(button => {
     button.addEventListener('click', () => {
@@ -54,7 +59,6 @@ cards.forEach(button => {
 });
 
 cards.forEach(card => {
-
     card.addEventListener('click', () => {
 
         cards.forEach(c =>
@@ -78,50 +82,112 @@ cards.forEach(card => {
 });
 
 function showLoading() {
-
     output.innerHTML = 
         `<div class="loading">
             <p>Loading Query Information</p>
         </div>`;
 }
 
-function graduallyLoadRows(rows) {
-
+function graduallyLoadRows(rows)
+{
     const body =
-        document.getElementById("table-body");
+        document.getElementById('table-body');
 
     let index = 0;
 
-    const timer = setInterval(() => {
-
-        if (index >= rows.length) {
+    const timer =
+        setInterval(() =>
+    {
+        if(index >= rows.length)
+        {
             clearInterval(timer);
             return;
         }
 
-        const row = document.createElement("tr");
+        const row =
+            document.createElement('tr');
 
-        row.innerHTML = `
-            <td>${rows[index][0]}</td>
-            <td>${rows[index][1]}</td>
-        `;
+        const cells =
+            rows[index].split(',');
+
+        row.innerHTML =
+            cells.map(cell =>
+                `<td>${cell}</td>`
+            ).join('');
 
         body.appendChild(row);
 
         index++;
 
-    }, 50);
+    }, 25);
 }
 
-function loadQuery(type) {
+async function loadQuery(type)
+{
+    const file = queryFiles[type];
 
-    if (type === "library_users") {
+    showLoading();
 
-        graduallyLoadRows(rows);
+    try
+    {
+        const response = await fetch(file);
+
+        if (!response.ok)
+        {
+            showError(
+                `Could not find "${file}"`
+            );
+            return;
+        }
+
+        const csvText = await response.text();
+
+        renderCSV(csvText);
     }
+    catch(error)
+    {
+        showError(
+            `Failed to load file.`
+        );
 
-    else if (type === "members") {
-
-        graduallyLoadRows(rows);
+        console.error(error);
     }
+}
+
+function showError(message)
+{
+    output.innerHTML = 
+        `<h2>Query Failed</h2>
+        <p>${message}</p>`;
+}
+
+function renderCSV(csvText)
+{
+    const lines = csvText
+        .trim()
+        .split('\n');
+
+    const headers =
+        lines[0].split(',');
+
+    output.innerHTML =
+    `
+    <table class="query-table">
+        <thead>
+            <tr>
+                ${headers.map(h =>
+                    `<th>${h}</th>`
+                ).join('')}
+            </tr>
+        </thead>
+
+        <tbody id="table-body">
+        </tbody>
+    </table>
+    `;
+
+    const rows =
+        lines.slice(1);
+
+    graduallyLoadRows(rows);
 }

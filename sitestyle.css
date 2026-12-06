@@ -5,6 +5,7 @@ html, body {
 
 body {
     margin: 25px;
+    margin-top: 7%;
     padding: 0 5%;
     font: 16px "Fredoka",sans-serif;
 
@@ -18,18 +19,22 @@ body {
     color: #234;
 }
 
-.textfillwideL {
+.textfillwideR, .textfillwideL, .textfillwide, .textfilltight {
     margin-top: -5%;
     margin-bottom: 10%;
-    margin-left: -27%;
     padding: 10px 10px;
-    padding-bottom: 5%;
+    border-radius: 10px;
 
     border: 2px solid transparent;
     
     box-shadow:
         inset 0 2px 0 #ffffff,
         0 0 1px #000000;
+}
+
+.textfilltight {
+    margin-right: -13%;
+    margin-left: -13%;
 
     background:
         linear-gradient(
@@ -46,40 +51,172 @@ body {
             #ffffff 99%,
             #003f4b 100%
         ) border-box;
+}
 
-    border-radius: 10px;
+.textfillwide {
+    margin-right: -27%;
+    margin-left: -27%;
+
+    background:
+        linear-gradient(
+            #f6ffff 0%,
+            #eaffff 50%,
+            #f1ffff 99%,
+            #00b7c8 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #e3ffff 60%,
+            #ffffff 99%,
+            #003f4b 100%
+        ) border-box;
+}
+
+.textfillwideL {
+    margin-left: -27%;
+
+    background:
+        linear-gradient(
+            #f6ffff 0%,
+            #eaffff 50%,
+            #f1ffff 99%,
+            #00b7c8 100%
+        ) padding-box,
+
+        linear-gradient(
+            to bottom,
+            #ffffff 15%,
+            #e3ffff 60%,
+            #ffffff 99%,
+            #003f4b 100%
+        ) border-box;
 }
 
 .textfillwideR {
-    margin-top: -5%;
-    margin-bottom: 10%;
     margin-right: -27%;
-    padding: 10px 10px;
-    padding-bottom: 5%;
-
-    border: 2px solid transparent;
-    
-    box-shadow:
-        inset 0 2px 0 #ffffff,
-        0 0 1px #000000;
 
     background:
         linear-gradient(
-            #f6ffff 0%,
-            #eaffff 50%,
-            #f1ffff 99%,
-            #00b7c8 100%
+            #cbfcff 15%,
+            #5fe2e2 60%,
+            #31a1a1 99%,
+            #003539 100%
         ) padding-box,
 
         linear-gradient(
             to bottom,
-            #ffffff 15%,
-            #e3ffff 60%,
-            #ffffff 99%,
-            #003f4b 100%
+            #cbfcff 15%,
+            #5fe2e2 60%,
+            #31a1a1 99%,
+            #003539 100%
         ) border-box;
+}
 
-    border-radius: 10px;
+.output-box {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    min-height: 200px;
+
+    box-shadow:
+        inset 0 1px 7px #358682;
+
+    background: #e1fbff;
+    border-radius: 16px;
+
+    padding: 20px;
+    color: #8aa5a5;
+
+    overflow: hidden;
+}
+
+.loading {
+    color: #bbbbbb;
+    text-align: center;
+    padding: 50px;
+}
+
+.query-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.query-table th {
+    background: #2a2a2a;
+}
+
+.query-table th,
+.query-table td {
+    padding: 12px;
+    border-bottom: 1px solid #858585;
+    text-align: left;
+}
+
+.query-selector {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.query-selector::-webkit-scrollbar {
+    height: 7px;
+}
+
+.query-selector::-webkit-scrollbar-track {
+    background: #006a7a;
+    border-radius: 100px;
+}
+
+.query-selector::-webkit-scrollbar-thumb {
+    background: #e25f84;
+    border-radius: 100px;
+}
+
+.query-card {
+    width: 110px;
+    height: 110px;
+
+    background: #d8fff072;
+    font-weight: 550;
+    color: #008183;
+
+    
+    box-shadow:
+        inset 0 0 20px #00ffee1a;
+
+    border: 2px solid transparent;
+    border-radius: 7px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    padding: 10px;
+}
+
+.query-card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.query-card:hover {
+    transform: translateY(-5px);
+    border-color: #00543b;
+}
+
+.query-card.active {
+    border-color: #ffadc1;
+    box-shadow:
+        0 0 0 4px #e25f84;
 }
 
 .window {
@@ -96,7 +233,7 @@ body {
             #efffff 0%,
             #e4ffff 35%,
             #e4ffff 65%,
-            #abffff 99%,
+            #91f3f3 99%,
             #00b7c8 100%
         ) padding-box,
 
@@ -124,6 +261,16 @@ body {
 
     border-radius: 10px;
 }
+.textfill2 {
+    margin:15px;
+    background:
+        linear-gradient(
+            #047e7e,
+            #6acdcd
+        );
+
+    border-radius: 10px;
+}
 
 h1, h2 {
     font-weight: 900;
@@ -132,6 +279,7 @@ h1, h2 {
         #10cac4
     );
 
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-top: 0%;
@@ -157,8 +305,9 @@ ul {
 li {
     margin: 5px 0;
     display: inline-block;
-    box-shadow: #eafbff 0 1px;
-    background-color: #ffffff;
+    box-shadow: #006a84 0 1px;
+    background-color: #547e89;
+    color: #e3ffff;
 
     border-radius: 10px;
 
@@ -167,6 +316,7 @@ li {
 
 a {
     text-decoration: none;
+    margin: 5px;
 }
 
 .button-container {

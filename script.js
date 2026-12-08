@@ -39,6 +39,8 @@ document
     });
 });
 
+document.getElementById('bg-music').volume = 0.2;
+
 const cards = document.querySelectorAll('.query-card');
 const output = document.getElementById('query-output');
 

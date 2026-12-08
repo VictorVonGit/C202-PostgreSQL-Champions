@@ -378,6 +378,7 @@ li {
     box-shadow: #006a84 0 1px;
     background-color: #547e89;
     color: #e3ffff;
+    overflow-wrap: break-word;
 
     border-radius: 10px;
 

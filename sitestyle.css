@@ -54,6 +54,9 @@ body {
 }
 
 .textfillwide {
+    margin-left: -15vw;
+    margin-right: -15vw;
+
     background:
         linear-gradient(
             #f6ffff 0%,
@@ -288,7 +291,7 @@ body {
 .window {
     margin: auto;
     
-    max-width: 350px;
+    max-width: 500px;
     border: 2px solid transparent;
     
     box-shadow:

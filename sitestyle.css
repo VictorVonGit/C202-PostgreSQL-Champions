@@ -54,9 +54,6 @@ body {
 }
 
 .textfillwide {
-    margin-right: -27%;
-    margin-left: -27%;
-
     background:
         linear-gradient(
             #f6ffff 0%,
@@ -75,7 +72,7 @@ body {
 }
 
 .textfillwideL {
-    margin-left: -27%;
+    margin-left: -15vw;
 
     background:
         linear-gradient(
@@ -95,7 +92,7 @@ body {
 }
 
 .textfillwideR {
-    margin-right: -27%;
+    margin-right: -15vw;
 
     background:
         linear-gradient(
@@ -291,6 +288,7 @@ body {
 .window {
     margin: auto;
     
+    max-width: 350px;
     border: 2px solid transparent;
     
     box-shadow:
@@ -373,7 +371,7 @@ ul {
 
 li {
     margin: 5px 0;
-    display: inline-block;
+    display: block;
     box-shadow: #006a84 0 1px;
     background-color: #547e89;
     color: #e3ffff;

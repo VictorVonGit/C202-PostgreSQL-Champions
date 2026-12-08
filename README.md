@@ -1,6 +1,8 @@
 ## C202 PostgreSQL Champions Overview
 ### C202 PostgreSQL Champions is a secure database application developed for the CYBR202 Database Security course.
 
+[ACCESS ONLINE HERE](https://victorvongit.github.io/C202-PostgreSQL-Champions/)
+
 *The project demonstrates the design & implementation of a PostgreSQL database using Supabase...*
 
 ## Project Objectives

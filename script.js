@@ -39,7 +39,19 @@ document
     });
 });
 
-document.getElementById('bg-music').volume = 0.2;
+const music = document.getElementById("bg-music");
+music.volume = 0.2;
+
+function startMusic() {
+    music.play().catch(() => {});
+    document.removeEventListener("mousemove", startMusic);
+    document.removeEventListener("scroll", startMusic);
+    document.removeEventListener("click", startMusic);
+}
+
+document.addEventListener("mousemove", startMusic);
+document.addEventListener("scroll", startMusic);
+document.addEventListener("click", startMusic);
 
 const cards = document.querySelectorAll('.query-card');
 const output = document.getElementById('query-output');

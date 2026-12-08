@@ -114,6 +114,12 @@ body {
         ) border-box;
 }
 
+.loading {
+    color: #bbbbbb;
+    text-align: center;
+    padding: 50px;
+}
+
 .output-box {
     margin-top: 20px;
     margin-bottom: 10px;
@@ -126,31 +132,93 @@ body {
     border-radius: 16px;
 
     padding: 20px;
-    color: #8aa5a5;
+    color: #234;
 
-    overflow: hidden;
+    overflow-x: auto;
 }
 
-.loading {
-    color: #bbbbbb;
-    text-align: center;
-    padding: 50px;
+.output-block {
+    margin-bottom: 22px;
+}
+
+.output-block:last-child {
+    margin-bottom: 0;
+}
+
+.sql-code-container {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #006a7a;
+    box-shadow: 0 3px 10px rgba(0, 63, 75, 0.15);
+    background: #102a33;
+}
+
+.sql-code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #005563;
+    color: #e3ffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.sql-code-pre {
+    margin: 0;
+    padding: 14px 16px;
+    max-height: 360px;
+    overflow: auto;
+    font-family: "Fira Code", "Consolas", "Monaco", monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #d8ffff;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.csv-table-label {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 4px 12px;
+    background: #547e89;
+    color: #e3ffff;
+    border-radius: 8px 8px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #7abec4;
+    background: #f4ffff;
 }
 
 .query-table {
     width: 100%;
     border-collapse: collapse;
+    color: #234;
 }
 
 .query-table th {
-    background: #2a2a2a;
+    background: #1e4e59;
+    color: #e3ffff;
+    font-weight: 700;
 }
 
 .query-table th,
 .query-table td {
-    padding: 12px;
-    border-bottom: 1px solid #858585;
+    padding: 10px 12px;
+    border-bottom: 1px solid #b5dfe3;
     text-align: left;
+    white-space: nowrap;
+}
+
+.query-table tbody tr:nth-child(even) {
+    background: #e7fafe;
 }
 
 .query-selector {
@@ -179,6 +247,7 @@ body {
 .query-card {
     width: 110px;
     height: 110px;
+    flex: 0 0 auto;
 
     background: #d8fff072;
     font-weight: 550;

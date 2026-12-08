@@ -1,0 +1,37 @@
+book_id,title,isbn,publication_year,publisher_id
+1,Shadows Over the Harbor,978-1-0010-0417-4,2019,1
+2,The Iron Ledger,978-1-0010-0434-1,2021,1
+3,Salt and Granite,978-1-0010-0451-8,2023,1
+4,Tides of the Northern Sound,978-1-0010-0468-6,2025,1
+5,Threads of the Loom,978-1-0010-0485-3,2018,2
+6,Timberline Chronicles,978-1-0010-0502-7,2020,2
+7,Copper Lanterns,978-1-0010-0519-5,2022,2
+8,Woven in Mist,978-1-0010-0536-2,2024,2
+9,Balance of Two Worlds,978-1-0010-0553-9,2017,3
+10,Echoes in the Bamboo,978-1-0010-0570-6,2020,3
+11,Solstice of the Frost,978-1-0010-0587-4,2023,3
+12,The Silent Meridian,978-1-0010-0604-8,2025,3
+13,Apex Predator: Deep Blue,978-1-0010-0621-5,2019,4
+14,The Overlord's Gambit,978-1-0010-0638-3,2021,4
+15,Biohazard Protocol,978-1-0010-0655-0,2022,4
+16,Raccoon City Requiem,978-1-0010-0672-7,2024,4
+17,Cobalt Horizons,978-1-0010-0689-5,2018,5
+18,The Winding Path,978-1-0010-0706-9,2021,5
+19,Falling Leaves of October,978-1-0010-0723-6,2023,5
+20,Tracks Across the Tundra,978-1-0010-0740-3,2025,5
+21,Amber Fields Forever,978-1-0010-0757-1,2016,6
+22,Wings of the Seraph,978-1-0010-0774-8,2020,6
+23,The Last Dispatch,978-1-0010-0791-5,2022,6
+24,Winter in the Red Square,978-1-0010-0808-0,2024,6
+25,Beneath the Abyssal Trench,978-1-0010-0825-7,2019,7
+26,Drafting the Unwritten,978-1-0010-0842-4,2021,7
+27,Sands of Arrakis Revisited,978-1-0010-0859-2,2023,7
+28,Margins of Eternity,978-1-0010-0876-9,2025,7
+29,Celestial Navigation,978-1-0010-0893-6,2018,8
+30,Nebula Drift,978-1-0010-0910-0,2020,8
+31,The Kepler Paradox,978-1-0010-0927-8,2023,8
+32,Beyond the Event Horizon,978-1-0010-0944-5,2026,8
+33,Harbor Lights Rekindled,978-1-0010-0961-2,2026,1
+34,Pacific Currents,978-1-0010-0978-0,2025,3
+35,Starlight Cartography,978-1-0010-0995-7,2024,5
+36,The Blank Canvas,978-1-0010-1012-0,2026,7

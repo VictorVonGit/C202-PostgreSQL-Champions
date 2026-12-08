@@ -1,0 +1,2 @@
+loan_id,user_id,book_id,loan_expiration_date,return_date
+61,3,11,2026-12-09,2026-12-08

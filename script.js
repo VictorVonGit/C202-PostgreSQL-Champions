@@ -41,153 +41,205 @@ document
 
 const cards = document.querySelectorAll('.query-card');
 const output = document.getElementById('query-output');
-const queryFiles = {
-    "library-users": "../database/supabase/tables/library_user.csv",
-    "members": "../database/supabase/tables/member.csv",
-    "authors": "../database/supabase/tables/author.csv"
+
+const TABLES_PATH = "../database/supabase/tables/";
+const QUERY_PATH = `${TABLES_PATH}QueryHandler/`;
+const ADV_PATH = `${QUERY_PATH}ADVANCED-QUERIES/`;
+const COMP_PATH = `${QUERY_PATH}COMPLEX_QUERIES/`;
+
+const querySequences = {
+    crud: [
+        `${ADV_PATH}CRUD/CRUD_sql.sql`,
+        `${ADV_PATH}CRUD/CRUD_output.csv`
+    ],
+    procedure: [
+        `${ADV_PATH}PROCEDURE/SPROCEDURE_sql.sql`,
+        `${ADV_PATH}PROCEDURE/SPROCEDURETest_sql.sql`,
+        `${ADV_PATH}PROCEDURE/SPROCEDURETest_output.csv`
+    ],
+    transaction: [
+        `${ADV_PATH}TRANSACTION/TRANSACTION_sql.sql`,
+        `${ADV_PATH}TRANSACTION/DISPLAY-TRANSACTION-U1_sql.sql`,
+        `${ADV_PATH}TRANSACTION/DISPLAY-TRANSACTION-U1_output.csv`,
+        `${ADV_PATH}TRANSACTION/DISPLAY-TRANSACTION-U97_sql.sql`,
+        `${ADV_PATH}TRANSACTION/DISPLAY-TRANSACTION-U97_output.csv`
+    ],
+    trigger: [
+        `${ADV_PATH}TRIGGER/TRIGGER_sql.sql`,
+        `${ADV_PATH}TRIGGER/TRIGGERTest_sql.sql`,
+        `${ADV_PATH}TRIGGER/TRIGGERTest_output.csv`
+    ],
+    complex1: [`${COMP_PATH}COMPLEX-Q1_sql.sql`, `${COMP_PATH}COMPLEX-Q1_output.csv`],
+    complex2: [`${COMP_PATH}COMPLEX-Q2_sql.sql`, `${COMP_PATH}COMPLEX-Q2_output.csv`],
+    complex3: [`${COMP_PATH}COMPLEX-Q3_sql.sql`, `${COMP_PATH}COMPLEX-Q3_output.csv`],
+    complex4: [`${COMP_PATH}COMPLEX-Q4_sql.sql`, `${COMP_PATH}COMPLEX-Q4_output.csv`],
+    complex5: [`${COMP_PATH}COMPLEX-Q5_sql.sql`, `${COMP_PATH}COMPLEX-Q5_output.csv`]
 };
 
-cards.forEach(button => {
-    button.addEventListener('click', () => {
+const tableFiles = {
+    "library users": "library_user.csv",
+    "members": "member.csv",
+    "authors": "author.csv",
+    "book authors": "book_author.csv",
+    "books": "book.csv",
+    "loans": "loan.csv",
+    "publishers": "publisher.csv",
+    "reservations": "reservation.csv"
+};
 
-        cards.forEach(btn =>
-            btn.classList.remove('active')
-        );
+cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+        cards.forEach(function (c) {
+            c.classList.remove("active");
+        });
+        card.classList.add("active");
 
-        button.classList.add('active');
+        const queryType = card.dataset.query;
+
+        if (queryType === "empty") {
+            output.innerHTML = "Select a query to view results.";
+            return;
+        }
+
+        output.innerHTML = `<div class="loading"><p>Loading Query Information</p></div>`;
+        loadQuery(queryType);
     });
 });
 
-cards.forEach(card => {
-    card.addEventListener('click', () => {
+// handles comma splitting from CSVs
+function parseCSVLine(line) {
+    const cells = [];
+    let current = "";
+    let inQuotes = false;
 
-        cards.forEach(c =>
-            c.classList.remove('active')
-        );
+    for (let i = 0; i < line.length; i++) {
+        const char = line[i];
 
-        card.classList.add('active');
+        if (inQuotes && char === '"' && line[i + 1] === '"') {
+            current += '"';
+            i++;
+        } else if (char === '"') {
+            inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+            cells.push(current.trim());
+            current = "";
+        } else {
+            current += char;
+        }
+    }
 
-        const queryType =
-            card.dataset.query;
-
-        showLoading();
-
-        setTimeout(() => {
-
-            loadQuery(queryType);
-
-        }, 1500);
-
-    });
-});
-
-function showLoading() {
-    output.innerHTML = 
-        `<div class="loading">
-            <p>Loading Query Information</p>
-        </div>`;
+    cells.push(current.trim());
+    return cells;
 }
 
-function graduallyLoadRows(rows)
-{
-    const body =
-        document.getElementById('table-body');
-
+// Cool loading effect per/row
+function graduallyLoadRows(tbody, rows) {
     let index = 0;
 
-    const timer =
-        setInterval(() =>
-    {
-        if(index >= rows.length)
-        {
+    const timer = setInterval(function () {
+        if (index >= rows.length) {
             clearInterval(timer);
             return;
         }
 
-        const row =
-            document.createElement('tr');
+        const tr = document.createElement("tr");
+        const cells = parseCSVLine(rows[index]);
 
-        const cells =
-            rows[index].split(',');
+        for (const text of cells) {
+            const td = document.createElement("td");
+            td.textContent = text;
+            tr.appendChild(td);
+        }
 
-        row.innerHTML =
-            cells.map(cell =>
-                `<td>${cell}</td>`
-            ).join('');
-
-        body.appendChild(row);
-
+        tbody.appendChild(tr);
         index++;
-
     }, 25);
 }
 
-async function loadQuery(type)
-{
-    const file = queryFiles[type];
+// makes the 'codebox' for sql
+function createSQLBlock(filePath, sqlText) {
+    const block = document.createElement("div");
+    block.className = "output-block";
+    block.innerHTML = `
+        <div class="sql-code-container">
+            <div class="sql-code-header"><span></span></div>
+            <pre class="sql-code-pre"><code></code></pre>
+        </div>`;
 
-    showLoading();
+    block.querySelector("span").textContent = filePath.split("/").pop();
+    block.querySelector("code").textContent = sqlText.trim();
+    return block;
+}
 
-    try
-    {
-        const response = await fetch(file);
+// makes the table from csv
+function createCSVBlock(filePath, csvText) {
+    const block = document.createElement("div");
+    block.className = "output-block";
+    block.innerHTML = `<div class="csv-table-label"></div>`;
+    block.querySelector(".csv-table-label").textContent = filePath.split("/").pop();
 
-        if (!response.ok)
-        {
-            showError(
-                `Could not find "${file}"`
-            );
-            return;
+    const lines = csvText.trim().split(/\r?\n/).filter(function (line) {
+        return line.trim() !== "";
+    });
+
+    if (lines.length === 0) {
+        block.innerHTML += "<p>No rows returned.</p>";
+        return block;
+    }
+
+    block.innerHTML += `
+        <div class="table-wrapper">
+            <table class="query-table">
+                <thead><tr></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>`;
+
+    const headerRow = block.querySelector("thead tr");
+    for (const headerText of parseCSVLine(lines[0])) {
+        const th = document.createElement("th");
+        th.textContent = headerText;
+        headerRow.appendChild(th);
+    }
+
+    const tbody = block.querySelector("tbody");
+    graduallyLoadRows(tbody, lines.slice(1));
+    return block;
+}
+
+// Finds all files to show for selected query 
+async function loadQuery(type) {
+    let files = querySequences[type];
+    if (!files && tableFiles[type]) {
+        files = [`${TABLES_PATH}${tableFiles[type]}`];
+    }
+
+    if (!files) {
+        output.innerHTML = `<h2>Query Failed</h2><p>No query configuration found for "${type}".</p>`;
+        return;
+    }
+
+    try {
+        const loaded = [];
+        for (const file of files) {
+            const response = await fetch(file);
+            if (!response.ok) {
+                throw new Error(`Could not find "${file}"`);
+            }
+            const text = await response.text();
+            loaded.push({ file: file, text: text });
         }
 
-        const csvText = await response.text();
-
-        renderCSV(csvText);
-    }
-    catch(error)
-    {
-        showError(
-            `Failed to load file.`
-        );
-
+        output.innerHTML = "";
+        for (const item of loaded) {
+            if (item.file.endsWith(".sql")) {
+                output.appendChild(createSQLBlock(item.file, item.text));
+            } else {
+                output.appendChild(createCSVBlock(item.file, item.text));
+            }
+        }
+    } catch (error) {
+        output.innerHTML = `<h2>Query Failed</h2><p>${error.message || "Failed to load files."}</p>`;
         console.error(error);
     }
-}
-
-function showError(message)
-{
-    output.innerHTML = 
-        `<h2>Query Failed</h2>
-        <p>${message}</p>`;
-}
-
-function renderCSV(csvText)
-{
-    const lines = csvText
-        .trim()
-        .split('\n');
-
-    const headers =
-        lines[0].split(',');
-
-    output.innerHTML =
-    `
-    <table class="query-table">
-        <thead>
-            <tr>
-                ${headers.map(h =>
-                    `<th>${h}</th>`
-                ).join('')}
-            </tr>
-        </thead>
-
-        <tbody id="table-body">
-        </tbody>
-    </table>
-    `;
-
-    const rows =
-        lines.slice(1);
-
-    graduallyLoadRows(rows);
 }
